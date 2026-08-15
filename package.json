@@ -1,0 +1,25 @@
+{
+  "name": "rameshwari-shirsath-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Recruiter-focused Java Full Stack Developer Portfolio for Rameshwari Shirsath",
+  "scripts": {
+    "dev": "npx vite",
+    "build": "npx vite build",
+    "preview": "npx vite preview",
+    "start": "npx vite"
+  },
+  "keywords": [
+    "portfolio",
+    "java",
+    "fullstack-developer",
+    "spring-boot",
+    "mysql",
+    "rest-api"
+  ],
+  "author": "Rameshwari Shirsath",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

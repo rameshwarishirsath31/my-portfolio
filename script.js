@@ -1,181 +1,225 @@
+/**
+ * Rameshwari Shirsath - Java Full Stack Developer Portfolio
+ * Interactive Script File
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
+
+    // ===== 1. Navbar Scroll Effect =====
+    const header = document.getElementById('navbar-header');
     
-    // ===== Typing Animation =====
-    const typingText = document.querySelector('.typing-text');
-    const roles = ['Web Developer', 'IT Student', 'AI Enthusiast'];
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
-
-    function type() {
-        if (!typingText) return;
-
-        const currentRole = roles[roleIndex];
-        
-        if (isDeleting) {
-            typingText.textContent = currentRole.substring(0, charIndex - 1);
-            charIndex--;
-            typingSpeed = 50;
+    const handleScrollHeader = () => {
+        if (window.scrollY > 40) {
+            header.classList.add('scrolled');
         } else {
-            typingText.textContent = currentRole.substring(0, charIndex + 1);
-            charIndex++;
-            typingSpeed = 150;
+            header.classList.remove('scrolled');
         }
+    };
+    
+    window.addEventListener('scroll', handleScrollHeader, { passive: true });
+    handleScrollHeader();
 
-        if (!isDeleting && charIndex === currentRole.length) {
-            typingSpeed = 2000; // Pause at end of word
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            typingSpeed = 500; // Pause before typing next word
-        }
+    // ===== 2. Mobile Navigation Toggle =====
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-        setTimeout(type, typingSpeed);
+    if (mobileToggle && navMenu) {
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.contains('open');
+            if (isOpen) {
+                navMenu.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+            } else {
+                navMenu.classList.add('open');
+                mobileToggle.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        // Close menu when clicking links
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
     }
+
+    // ===== 3. Active Nav Link Scrollspy =====
+    const sections = document.querySelectorAll('section[id]');
     
-    // Start typing animation
-    setTimeout(type, 1000);
+    const scrollSpy = () => {
+        const scrollPosition = window.scrollY + 120;
 
-    // ===== Navbar Scroll Effect =====
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+            const correspondingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
 
-    // ===== Smooth Scrolling =====
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                const headerOffset = 80;
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-  
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
+            if (correspondingLink) {
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    correspondingLink.classList.add('active');
+                }
+            }
+        });
+    };
+
+    window.addEventListener('scroll', scrollSpy, { passive: true });
+
+    // ===== 4. Code Window Tab Switcher =====
+    const codeTabs = document.querySelectorAll('.code-tab');
+    const codeContents = document.querySelectorAll('.code-content');
+
+    codeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetTab = tab.getAttribute('data-tab');
+
+            codeTabs.forEach(t => t.classList.remove('active'));
+            codeContents.forEach(c => c.classList.remove('active'));
+
+            tab.classList.add('active');
+            const targetContent = document.getElementById(`tab-${targetTab}`);
+            if (targetContent) {
+                targetContent.classList.add('active');
             }
         });
     });
 
-    // ===== Form Submission =====
+    // ===== 5. Certificate Lightbox Modal Data & Logic =====
+    const certDetailsMap = {
+        '1': {
+            title: 'Python Data Science Workshop',
+            issuer: 'FirstBit Solutions',
+            tags: ['Python', 'Data Science', 'Data Analysis'],
+            description: 'Interactive workshop on Python programming for Data Science. Gained practical experience in using Python libraries for data manipulation, structured data handling, and problem solving.'
+        },
+        '2': {
+            title: 'Netflix Clone Bootcamp',
+            issuer: 'DevTown & AWS Community',
+            tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design'],
+            description: 'Hands-on frontend development bootcamp focused on building a responsive Netflix UI clone using modern web development techniques, clean layout structures, and DOM manipulation.'
+        },
+        '3': {
+            title: 'Backend Web Dev Bootcamp',
+            issuer: 'AWS Community',
+            tags: ['Backend Development', 'REST APIs', 'Server Concepts'],
+            description: 'Intensive web development bootcamp covering backend software concepts, server architecture, HTTP protocols, and building robust web backend services.'
+        },
+        '4': {
+            title: 'Industrial Training on Python',
+            issuer: 'Infodeep Technologies Pvt. Ltd.',
+            tags: ['Python', 'Object-Oriented Programming', 'Algorithms'],
+            description: 'One-month industrial training program in Python Programming. Covered core syntax, control flow, functions, object-oriented concepts, and implementation of programming logic.'
+        },
+        '5': {
+            title: 'Learning Full Stack Dev',
+            issuer: 'Infosys Springboard',
+            tags: ['Full Stack Development', 'Java', 'Web Development'],
+            description: 'Comprehensive online learning pathway covering Full Stack Development fundamentals, multi-tier software architecture, frontend interfaces, and backend integration.'
+        },
+        '6': {
+            title: 'Webinar: AI – From Breaking To Building The Black Box',
+            issuer: 'IET K. K. Wagh EXPO’23',
+            tags: ['Artificial Intelligence', 'Machine Learning', 'Tech Webinar'],
+            description: 'Technical webinar session discussing Artificial Intelligence methodologies, machine learning model transparency, and modern applications of intelligent software systems.'
+        }
+    };
+
+    const certModal = document.getElementById('cert-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalIssuer = document.getElementById('modal-issuer');
+    const modalBody = document.getElementById('modal-body');
+    const modalCloseBtn = document.getElementById('modal-close');
+    const modalOkBtn = document.getElementById('modal-ok-btn');
+
+    const openCertModal = (certId) => {
+        const certData = certDetailsMap[certId];
+        if (!certData || !certModal) return;
+
+        modalTitle.textContent = certData.title;
+        modalIssuer.textContent = `Issued by: ${certData.issuer}`;
+
+        const tagsHtml = certData.tags.map(t => `<span class="cert-tag" style="margin-right: 4px;">${t}</span>`).join('');
+        modalBody.innerHTML = `
+            <div style="margin-bottom: 1rem;">${tagsHtml}</div>
+            <p>${certData.description}</p>
+        `;
+
+        certModal.classList.add('active');
+        certModal.setAttribute('aria-hidden', 'false');
+    };
+
+    const closeCertModal = () => {
+        if (!certModal) return;
+        certModal.classList.remove('active');
+        certModal.setAttribute('aria-hidden', 'true');
+    };
+
+    document.querySelectorAll('.view-cert-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const certId = btn.getAttribute('data-cert');
+            openCertModal(certId);
+        });
+    });
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeCertModal);
+    if (modalOkBtn) modalOkBtn.addEventListener('click', closeCertModal);
+    if (certModal) {
+        certModal.addEventListener('click', (e) => {
+            if (e.target === certModal) closeCertModal();
+        });
+    }
+
+    // ===== 6. Contact Form Simulation =====
     const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (contactForm && submitBtn) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const submitBtn = contactForm.querySelector('.submit-btn');
-            const originalText = submitBtn.textContent;
-            
-            submitBtn.textContent = 'Sending...';
+
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<span>Sending...</span>`;
             submitBtn.disabled = true;
-            
-            // Simulate network request
+
             setTimeout(() => {
-                alert('Thank you! Your message has been sent successfully.');
+                submitBtn.innerHTML = `<span>Message Sent Successfully!</span>`;
+                submitBtn.style.background = 'var(--accent-green)';
                 contactForm.reset();
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }, 1500);
+
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalBtnHtml;
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                }, 3000);
+            }, 1200);
         });
     }
 
-    // ===== Scroll Animations =====
-    const revealOnScroll = () => {
-        const elements = document.querySelectorAll('.fade-in');
-        const windowHeight = window.innerHeight;
-        
-        elements.forEach(element => {
-            const elementTop = element.getBoundingClientRect().top;
-            const elementVisible = 100; // Trigger threshold
-            
-            if (elementTop < windowHeight - elementVisible) {
-                element.classList.add('visible');
-            }
-        });
-    };
-    
-    // Trigger once on load
-    revealOnScroll();
-    
-    // Listen for scroll events
-    window.addEventListener('scroll', revealOnScroll);
+    // ===== 7. Scroll Reveal Observer =====
+    const fadeElements = document.querySelectorAll('.fade-in-element, .glass-card, .timeline-card, .project-card');
 
-    // ===== Animate Progress Bars on Scroll =====
-    const animateProgressBars = () => {
-        const skillsSection = document.getElementById('skills');
-        if (!skillsSection) return;
-        
-        const sectionTop = skillsSection.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-        
-        if (sectionTop < windowHeight - 100) {
-            const progressBars = document.querySelectorAll('.progress-bar');
-            progressBars.forEach(bar => {
-                const width = bar.style.width;
-                bar.style.width = '0%';
-                setTimeout(() => {
-                    bar.style.width = width;
-                }, 100);
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
             });
-            // Remove listener once animated
-            window.removeEventListener('scroll', animateProgressBars);
-        }
-    };
-    
-    window.addEventListener('scroll', animateProgressBars);
-
-    // ===== Premium Features: Mouse Glow and 3D Tilt =====
-    
-    // 1. Mouse Glow
-    const cursorGlow = document.createElement('div');
-    cursorGlow.classList.add('cursor-glow');
-    document.body.appendChild(cursorGlow);
-
-    window.addEventListener('mousemove', (e) => {
-        cursorGlow.style.left = e.clientX + 'px';
-        cursorGlow.style.top = e.clientY + 'px';
-    });
-
-    // 2. 3D Tilt Effect for Glass Cards
-    const cards = document.querySelectorAll('.glass-card');
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within the element
-            const y = e.clientY - rect.top;  // y position within the element
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = ((y - centerY) / centerY) * -5; // max rotation 5deg
-            const rotateY = ((x - centerX) / centerX) * 5;
-            
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         });
-        
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-        });
-    });
 
-    // 3. Staggered Fade-in for Grid Items
-    const grids = document.querySelectorAll('.project-grid, .skills-grid');
-    grids.forEach(grid => {
-        const children = grid.querySelectorAll('.glass-card');
-        children.forEach((child, index) => {
-            child.style.transitionDelay = `${index * 0.15}s`;
+        fadeElements.forEach(el => {
+            el.classList.add('fade-in-element');
+            revealObserver.observe(el);
         });
-    });
+    } else {
+        fadeElements.forEach(el => el.classList.add('is-visible'));
+    }
 
 });

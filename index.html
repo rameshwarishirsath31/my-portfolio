@@ -1,280 +1,915 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rameshwari Shirsath | Portfolio</title>
-    <meta name="description"
-        content="Personal portfolio of Rameshwari Shirsath, Information Technology Engineering Student.">
-    <link rel="stylesheet" href="style.css">
+    <title>Rameshwari Shirsath | Java Full Stack Developer</title>
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Rameshwari Shirsath | Java Full Stack Developer">
+    <meta name="description" content="Rameshwari Shirsath is an Information Technology Engineering student and Java Full Stack Developer skilled in Java, Spring Boot, REST APIs, MySQL, JavaScript, HTML, CSS and Bootstrap.">
+    <meta name="keywords" content="Rameshwari Shirsath, Java Full Stack Developer, Java Developer, Spring Boot Developer, Backend Developer, Software Developer, Java, Spring Boot, REST APIs, MySQL, JavaScript, HTML, CSS, Bootstrap, Git, GitHub, OOP, MVC, CRUD">
+    <meta name="author" content="Rameshwari Shirsath">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/rameshwarishirsath31">
+    <meta property="og:title" content="Rameshwari Shirsath | Java Full Stack Developer">
+    <meta property="og:description" content="IT Engineering student with hands-on experience in Java Full Stack Development, Spring Boot, REST APIs, and MySQL.">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Rameshwari Shirsath | Java Full Stack Developer">
+    <meta property="twitter:description" content="IT Engineering student with hands-on experience in Java Full Stack Development, Spring Boot, REST APIs, and MySQL.">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Scripts -->
+    <script type="module" src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-content">
-            <a href="#home" class="logo">RS.</a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+    <!-- Accessible Skip to Content -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
-    <!-- Home Section -->
-    <section id="home" class="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <p class="greeting">Hi, my name is</p>
-                <h1 class="name">Rameshwari Shirsath.</h1>
+    <!-- Navigation Header -->
+    <header class="navbar-header" id="navbar-header">
+        <div class="nav-container">
+            <a href="#home" class="logo-link" aria-label="Rameshwari Shirsath Portfolio Home">
+                <span class="logo-text">RS</span><span class="logo-dot">.</span>
+            </a>
 
-                <!-- Typing Animation Container -->
-                <div class="typing-container">
-                    I am a <span class="typing-text"></span><span class="cursor">|</span>
-                </div>
+            <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#education" class="nav-link">Education</a></li>
+                    <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
 
-                <p class="short-bio">I am an IT Engineering student passionate about full-stack development, software
-                    engineering, and creating accessible, premium digital experiences.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="#contact" class="btn btn-outline">Contact Me</a>
-                </div>
+            <div class="nav-actions">
+                <a href="Rameshwari's_Resume.pdf" target="_blank" class="btn btn-sm btn-outline-glow" download="Rameshwari's_Resume.pdf">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Resume</span>
+                </a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container fade-in">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content glass-card" style="padding: 2.5rem;">
-                <p class="about-bio">Hello! I am Rameshwari Shirsath, a dedicated Information Technology student. I am
-                    passionate about learning new technologies and applying them to solve real-world problems. I have
-                    experience in both front-end and back-end development, specifically focusing on Java and modern web
-                    technologies.</p>
+    <!-- Main Content Wrapper -->
+    <main id="main-content">
 
-                <div style="margin-top: 1rem;">
-                    <h3 style="margin-bottom: 1rem; color: var(--accent-blue);">Education</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <h3>Bachelor Of Engineering – Information Technology</h3>
-                            <div class="timeline-meta">Pravara Rural Engineering College, Loni | Pursuing…</div>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>Diploma in Computer Engineering</h3>
-                            <div class="timeline-meta">Loknete Gopalraoji Gulve Polytechnic | Aug 2021 – Jun 2024</div>
-                            <p style="color: var(--text-muted);">Marks: 85.09%</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h3>X (SSC)</h3>
-                            <div class="timeline-meta">Aadarsh Kanya Vidyalaya, Ghoti | 2021</div>
-                            <p style="color: var(--text-muted);">Marks: 93.60%</p>
-                        </div>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-grid">
+                
+                <div class="hero-content">
+                    <div class="status-badge fade-in-element">
+                        <span class="status-pulse"></span>
+                        <span>Open for Internships & Placement Opportunities</span>
                     </div>
-                </div>
-            </div>
-            <div style="margin-top: 2rem; text-align: center;">
-                <a href="Rameshwari's_Resume.pdf" class="btn btn-outline">Download Resume</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container fade-in">
-            <h2 class="section-title">Experience</h2>
-            <div class="glass-card" style="padding: 2.5rem;">
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <h3>Intern – Web Development</h3>
-                        <div class="timeline-meta">@Proxenix | April 20 – June 20 2025</div>
-                        <p style="color: var(--text-muted);">Worked on front-end and back-end technologies to develop
-                            web applications. Gained hands-on experience with modern web development frameworks.</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h3>Intern - Java Programming</h3>
-                        <div class="timeline-meta">@InternPe | Mar 3 – Mar 30, 2025</div>
-                        <p style="color: var(--text-muted);">Learned Java programming fundamentals and worked on
-                            Java-based applications.</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h3>Intern – FullStack Development Using Java</h3>
-                        <div class="timeline-meta">@Sumago Infotech | Jan 1 – Feb 12, 2026</div>
-                        <p style="color: var(--text-muted);">Completed a 6-week FullStack (Java) Internship, developing
-                            responsive web applications. <strong style="color: var(--text-main);">Awarded Best
-                                Performer</strong> for technical excellence.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container fade-in">
-            <h2 class="section-title">Skills & Certifications</h2>
-            <div class="skills-grid">
-                <div class="skill-category glass-card">
-                    <h3>Technical Skills</h3>
-                    <ul class="skill-list">
-                        <li>
-                            <div class="skill-header">
-                                <span>Java / C / C++ / Python</span>
-                                <span>85%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 85%;"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="skill-header">
-                                <span>HTML5 / CSS3 / JavaScript</span>
-                                <span>90%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 90%;"></div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="skill-header">
-                                <span>Front-End Development</span>
-                                <span>80%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 80%;"></div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="skill-category glass-card">
-                    <h3>Certifications</h3>
-                    <ul class="list-bullets">
-                        <li>Python Data Science Workshop – FirstBit Solutions</li>
-                        <li>Netflix Clone Bootcamp – DevTown & AWS Community</li>
-                        <li>Backend Web Dev Bootcamp – AWS Community</li>
-                        <li>Industrial Training on Python – Infodeep Technologies</li>
-                        <li>Learning Full Stack Dev – Infosys Springboard</li>
-                        <li>Webinar: “AI – From Breaking To Building The Black Box”</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container fade-in">
-            <h2 class="section-title">Projects</h2>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card glass-card">
-                    <div>
-                        <h3 class="project-title">Smart Security Surveillance</h3>
-                        <p class="project-desc">An AI and ML-based security web application designed to monitor and
-                            detect security threats efficiently.</p>
-                        <div class="project-tech">
-                            <span>AI</span><span>Machine Learning</span><span>Web</span>
-                        </div>
-                    </div>
+                    <p class="hero-greeting fade-in-element">Hi, my name is</p>
+                    <h1 class="hero-name fade-in-element">Rameshwari Shirsath.</h1>
+                    <h2 class="hero-title fade-in-element">Java Full Stack Developer</h2>
                     
+                    <p class="hero-subtitle fade-in-element">
+                        Information Technology Engineering Student <span class="divider-dot">•</span> Java <span class="divider-dot">•</span> Spring Boot <span class="divider-dot">•</span> REST APIs <span class="divider-dot">•</span> MySQL
+                    </p>
+
+                    <p class="hero-description fade-in-element">
+                        Information Technology Engineering student with hands-on experience in Java Full Stack Development, including Java, Spring Boot, REST APIs, MySQL, HTML, CSS, Bootstrap and JavaScript. Experienced in developing full-stack applications and working with authentication, CRUD operations, database integration and responsive web interfaces.
+                    </p>
+
+                    <div class="hero-cta-group fade-in-element">
+                        <a href="#projects" class="btn btn-primary btn-lg">
+                            <span>View Projects</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="Rameshwari's_Resume.pdf" class="btn btn-secondary btn-lg" target="_blank" download="Rameshwari's_Resume.pdf">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
+
+                    <!-- Social / Professional Links -->
+                    <div class="hero-social-links fade-in-element">
+                        <a href="https://github.com/rameshwarishirsath31" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub Profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rameshwari-shirsath31" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://leetcode.com/u/rameshwarishirsath31" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LeetCode Profile">
+                            <span class="lc-badge">LC</span>
+                            <span>LeetCode</span>
+                        </a>
+                        <a href="mailto:rameshwarishirsath05@gmail.com" class="social-link" aria-label="Send Email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>Email</span>
+                        </a>
+                    </div>
                 </div>
-                <!-- Project 2 -->
-                <div class="project-card glass-card">
-                    <div>
-                        <h3 class="project-title">Job And Skill Matching Portal</h3>
-                        <p class="project-desc">A portal created with Frontend & Backend technologies along with a
-                            Database to match job seekers with opportunities.</p>
-                        <div class="project-tech">
-                            <span>Frontend</span><span>Backend</span><span>Database</span>
+
+                <!-- Hero Developer Tech Matrix Visual -->
+                <div class="hero-visual fade-in-element">
+                    <div class="tech-matrix-container">
+                        <!-- Central Core Stack Badge -->
+                        <div class="central-core-badge">
+                            <div class="core-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                            </div>
+                            <span class="core-title">Java Full Stack</span>
+                            <span class="core-subtitle">Architecture & APIs</span>
+                        </div>
+
+                        <!-- Floating Skill Cards -->
+                        <div class="floating-tech-card node-java">
+                            <span class="node-bullet"></span>
+                            <span class="node-text">Java</span>
+                        </div>
+                        <div class="floating-tech-card node-springboot">
+                            <span class="node-bullet"></span>
+                            <span class="node-text">Spring Boot</span>
+                        </div>
+                        <div class="floating-tech-card node-restapi">
+                            <span class="node-bullet"></span>
+                            <span class="node-text">REST APIs</span>
+                        </div>
+                        <div class="floating-tech-card node-mysql">
+                            <span class="node-bullet"></span>
+                            <span class="node-text">MySQL</span>
+                        </div>
+                        <div class="floating-tech-card node-js">
+                            <span class="node-text">JavaScript</span>
+                        </div>
+                        <div class="floating-tech-card node-html">
+                            <span class="node-text">HTML & CSS</span>
+                        </div>
+                        <div class="floating-tech-card node-git">
+                            <span class="node-text">Git & Tools</span>
+                        </div>
+
+                        <!-- Orbit Rays -->
+                        <div class="matrix-orbit-ring ring-inner"></div>
+                        <div class="matrix-orbit-ring ring-outer"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section-padding about-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">01.</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text-card glass-card">
+                        <h3 class="card-subtitle">Information Technology Engineering Student</h3>
+                        <p class="about-paragraph">
+                            I am a dedicated Information Technology Engineering student at <strong>Pravara Rural Engineering College, Loni</strong> with a strong focus on <strong>Java Full Stack Development</strong>. My engineering journey is built on a foundation of writing clean, structured code and architecting reliable backend services.
+                        </p>
+                        <p class="about-paragraph">
+                            With hands-on experience in <strong>Java, Spring Boot, REST APIs, and MySQL</strong>, alongside modern frontend tools like <strong>HTML, CSS, Bootstrap, and JavaScript</strong>, I specialize in building complete full-stack web applications. I am deeply interested in <strong>Object-Oriented Programming (OOP)</strong>, <strong>MVC architecture</strong>, and robust <strong>CRUD operations</strong>.
+                        </p>
+                        <p class="about-paragraph">
+                            Additionally, I have completed Python industrial training and built AI/Machine Learning application projects using Python, OpenCV, and Flask. I am committed to continuous learning, collaborative problem solving, and building high-performance software.
+                        </p>
+
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <span class="highlight-icon">🎯</span>
+                                <div>
+                                    <strong>Primary Direction:</strong> Java Full Stack & Backend Development
+                                </div>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="highlight-icon">💻</span>
+                                <div>
+                                    <strong>Core Competencies:</strong> REST API Architecture, Database Integration, Responsive UI
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card glass-card">
-                    <div>
-                        <h3 class="project-title">Currency Converter App</h3>
-                        <p class="project-desc">A responsive web application to convert currencies in real-time,
-                            fetching data via live APIs.</p>
-                        <div class="project-tech">
-                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+
+                    <div class="about-stats-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-number">9.93</div>
+                            <div class="stat-label">BE IT CGPA</div>
+                            <div class="stat-sub">Pravara Rural Engineering College</div>
+                        </div>
+                        <div class="stat-card glass-card feature-stat">
+                            <div class="stat-badge">Awarded</div>
+                            <div class="stat-number">Best</div>
+                            <div class="stat-label">Performer</div>
+                            <div class="stat-sub">Sumago Infotech Internship</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-number">85.09%</div>
+                            <div class="stat-label">Diploma Marks</div>
+                            <div class="stat-sub">Computer Engineering</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-number">93.60%</div>
+                            <div class="stat-label">SSC (X) Marks</div>
+                            <div class="stat-sub">Distinction Honor</div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="section-padding skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">02.</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="skills-category-grid">
                     
+                    <!-- Programming Languages -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            </div>
+                            <h3>Programming Languages</h3>
+                        </div>
+                        <div class="skills-pill-group">
+                            <span class="skill-badge primary-badge">Java</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="skill-category-card glass-card highlight-category">
+                        <div class="category-header">
+                            <div class="category-icon accent-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                            </div>
+                            <h3>Backend Engineering</h3>
+                        </div>
+                        <div class="skills-pill-group">
+                            <span class="skill-badge primary-badge">Spring Boot</span>
+                            <span class="skill-badge primary-badge">REST APIs</span>
+                        </div>
+                    </div>
+
+                    <!-- Database -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                            </div>
+                            <h3>Database Systems</h3>
+                        </div>
+                        <div class="skills-pill-group">
+                            <span class="skill-badge primary-badge">MySQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Frontend -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                            </div>
+                            <h3>Frontend Development</h3>
+                        </div>
+                        <div class="skills-pill-group">
+                            <span class="skill-badge">HTML5</span>
+                            <span class="skill-badge">CSS3</span>
+                            <span class="skill-badge">Bootstrap</span>
+                        </div>
+                    </div>
+
+                    <!-- Concepts -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                            </div>
+                            <h3>Software Engineering Concepts</h3>
+                        </div>
+                        <div class="skills-pill-group">
+                            <span class="skill-badge">Object-Oriented Programming (OOP)</span>
+                            <span class="skill-badge">MVC Architecture</span>
+                            <span class="skill-badge">CRUD Operations</span>
+                        </div>
+                    </div>
+
+                    <!-- Developer Tools -->
+                    <div class="skill-category-card glass-card">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                            </div>
+                            <h3>Developer Tools & IDEs</h3>
+                        </div>
+                        <div class="skills-pill-group">
+                            <span class="skill-badge">Git</span>
+                            <span class="skill-badge">GitHub</span>
+                            <span class="skill-badge">Postman</span>
+                            <span class="skill-badge">IntelliJ IDEA</span>
+                            <span class="skill-badge">Visual Studio Code</span>
+                            <span class="skill-badge">Eclipse IDE</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container fade-in">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-desc">I am currently open for opportunities. Whether you have a question or just want to
-                connect, feel free to reach out!</p>
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="section-padding experience-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">03.</span>
+                    <h2 class="section-title">Professional Experience</h2>
+                    <div class="section-line"></div>
+                </div>
 
-            <div class="contact-info">
-                <p>📞 <a href="tel:+917387585343">(+91) 7387585343</a></p>
-                <p>📧 <a href="mailto:rameshwarishirsath05@gmail.com">rameshwarishirsath05@gmail.com</a></p>
+                <div class="experience-timeline">
+
+                    <!-- ITEM 1: SUMAGO INFOTECH (MOST PROMINENT) -->
+                    <div class="timeline-card glass-card featured-experience">
+                        <div class="experience-badge-row">
+                            <span class="featured-badge">Featured Role</span>
+                            <span class="award-badge">🏆 Awarded Best Performer</span>
+                        </div>
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="job-title">Java Full Stack Developer Trainee</h3>
+                                <h4 class="company-name">Sumago Infotech Pvt Ltd</h4>
+                            </div>
+                            <div class="experience-meta">
+                                <span class="exp-date">Jan 2026 – Feb 2026</span>
+                                <span class="exp-location">Nashik, Maharashtra</span>
+                            </div>
+                        </div>
+                        <div class="experience-body">
+                            <ul class="experience-bullets">
+                                <li>Developed a full-stack <strong>Job and Skill Matching Portal</strong> using Java, Spring Boot, MySQL, HTML, CSS, Bootstrap and JavaScript.</li>
+                                <li>Implemented user authentication, REST APIs, CRUD operations and database integration.</li>
+                                <li>Built responsive web pages and participated in testing, debugging and version control using Git.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-tech-tags">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">REST APIs</span>
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">Bootstrap</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Git</span>
+                            <span class="tech-tag">Postman</span>
+                            <span class="tech-tag">IntelliJ IDEA</span>
+                            <span class="tech-tag">Eclipse IDE</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 2: PROXENIX -->
+                    <div class="timeline-card glass-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="job-title">Web Development Intern</h3>
+                                <h4 class="company-name">Proxenix</h4>
+                            </div>
+                            <div class="experience-meta">
+                                <span class="exp-date">Apr 2025 – Jun 2025</span>
+                            </div>
+                        </div>
+                        <div class="experience-body">
+                            <ul class="experience-bullets">
+                                <li>Developed responsive web applications using front-end and back-end technologies.</li>
+                                <li>Gained hands-on experience with modern web development practices.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-tech-tags">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">Bootstrap</span>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Git</span>
+                            <span class="tech-tag">GitHub</span>
+                            <span class="tech-tag">Eclipse IDE</span>
+                            <span class="tech-tag">VS Code</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 3: INTERNPE -->
+                    <div class="timeline-card glass-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="job-title">Java Programming Intern</h3>
+                                <h4 class="company-name">InternPe</h4>
+                            </div>
+                            <div class="experience-meta">
+                                <span class="exp-date">Mar 2025</span>
+                            </div>
+                        </div>
+                        <div class="experience-body">
+                            <ul class="experience-bullets">
+                                <li>Learned Java programming fundamentals and developed Java-based applications.</li>
+                                <li>Strengthened problem-solving and object-oriented programming skills.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-tech-tags">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Eclipse IDE</span>
+                            <span class="tech-tag">GitHub</span>
+                            <span class="tech-tag">VS Code</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 4: INFODEEP -->
+                    <div class="timeline-card glass-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="job-title">Industrial Training – Python Programming</h3>
+                                <h4 class="company-name">Infodeep Pvt. Ltd., Nashik</h4>
+                            </div>
+                            <div class="experience-meta">
+                                <span class="exp-date">Jun 2023 – Jul 2023</span>
+                                <span class="exp-location">Nashik, Maharashtra</span>
+                            </div>
+                        </div>
+                        <div class="experience-body">
+                            <ul class="experience-bullets">
+                                <li>Completed a 1-month industrial training program in Python Programming through online mode.</li>
+                                <li>Gained hands-on knowledge of Python programming fundamentals, syntax, functions and problem-solving.</li>
+                                <li>Practiced implementing programming concepts through hands-on exercises.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
             </div>
+        </section>
 
-            <form id="contact-form" class="contact-form glass-card">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Your Name">
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section-padding projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">04.</span>
+                    <h2 class="section-title">Projects</h2>
+                    <div class="section-line"></div>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="your@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required
-                        placeholder="Hello! I'd like to talk about..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
-            </form>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
+                <div class="projects-grid">
+
+                    <!-- FEATURED PROJECT 1: JOB AND SKILL MATCHING PORTAL -->
+                    <div class="project-card glass-card featured-project-card">
+                        <div class="project-banner">
+                            <span class="project-badge">⭐ #1 Featured Project</span>
+                            <span class="project-date">Feb 2026</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Job and Skill Matching Portal</h3>
+                            <div class="project-tech-badges">
+                                <span class="p-tech">Java</span>
+                                <span class="p-tech">Spring Boot</span>
+                                <span class="p-tech">MySQL</span>
+                                <span class="p-tech">Bootstrap</span>
+                                <span class="p-tech">REST APIs</span>
+                            </div>
+                            <p class="project-summary">Developed a full-stack portal connecting job seekers and recruiters.</p>
+                            
+                            <div class="project-features">
+                                <h4 class="features-heading">Key Implementation Features:</h4>
+                                <ul class="feature-list">
+                                    <li>Role-based authentication & authorization</li>
+                                    <li>Job posting & recruiter management portal</li>
+                                    <li>Skill-based matching logic</li>
+                                    <li>Complete CRUD operations for user profiles & job listings</li>
+                                    <li>REST APIs for seamless client-server communication</li>
+                                    <li>MySQL database integration for relational data management</li>
+                                    <li>Responsive UI designed with Bootstrap</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 2: HOTEL MANAGEMENT PROGRAM -->
+                    <div class="project-card glass-card">
+                        <div class="project-banner">
+                            <span class="project-badge secondary-badge">Web Application</span>
+                            <span class="project-date">2025</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Hotel Management Program</h3>
+                            <div class="project-tech-badges">
+                                <span class="p-tech">HTML</span>
+                                <span class="p-tech">CSS</span>
+                                <span class="p-tech">JavaScript</span>
+                            </div>
+                            <p class="project-summary">Developed a responsive hotel management system using HTML, CSS and JavaScript.</p>
+                            
+                            <div class="project-features">
+                                <h4 class="features-heading">Key Implementation Features:</h4>
+                                <ul class="feature-list">
+                                    <li>Room booking and reservation tracking</li>
+                                    <li>Customer details record management</li>
+                                    <li>Real-time room availability status</li>
+                                    <li>Bill generation and price computation</li>
+                                    <li>User-friendly interface with form validation and interactive JavaScript functionality</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 3: SMART SECURITY SURVEILLANCE SYSTEM -->
+                    <div class="project-card glass-card">
+                        <div class="project-banner">
+                            <span class="project-badge secondary-badge">AI / ML System</span>
+                            <span class="project-date">2024</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Smart Security Surveillance System</h3>
+                            <div class="project-tech-badges">
+                                <span class="p-tech">Python</span>
+                                <span class="p-tech">OpenCV</span>
+                                <span class="p-tech">Flask</span>
+                                <span class="p-tech">Machine Learning</span>
+                            </div>
+                            <p class="project-summary">Developed an AI-powered surveillance system for real-time motion and suspicious activity detection.</p>
+                            
+                            <div class="project-features">
+                                <h4 class="features-heading">Key Implementation Features:</h4>
+                                <ul class="feature-list">
+                                    <li>Real-time motion detection using OpenCV video frame analysis</li>
+                                    <li>Suspicious activity detection algorithms</li>
+                                    <li>Live video stream monitoring and alert triggering</li>
+                                    <li>Instant alerts, user authentication, and clip recording features</li>
+                                    <li>Secure dashboard supporting multi-camera monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section id="education" class="section-padding education-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">05.</span>
+                    <h2 class="section-title">Education</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="education-grid">
+                    
+                    <!-- DEGREE -->
+                    <div class="education-card glass-card highlight-edu">
+                        <div class="edu-icon">🎓</div>
+                        <div class="edu-content">
+                            <div class="edu-header">
+                                <h3>Bachelor of Engineering – Information Technology</h3>
+                                <span class="edu-score-badge">CGPA: 9.93</span>
+                            </div>
+                            <h4 class="edu-institution">Pravara Rural Engineering College, Loni</h4>
+                            <div class="edu-meta">
+                                <span>Sept 2024 – July 2027</span>
+                                <span class="edu-status">Pursuing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIPLOMA -->
+                    <div class="education-card glass-card">
+                        <div class="edu-icon">📜</div>
+                        <div class="edu-content">
+                            <div class="edu-header">
+                                <h3>Diploma in Computer Engineering</h3>
+                                <span class="edu-score-badge secondary-score">85.09%</span>
+                            </div>
+                            <h4 class="edu-institution">Loknete Gopalraoji Gulve Polytechnic, Vilholi, Nashik</h4>
+                            <div class="edu-meta">
+                                <span>Aug 2021 – Jun 2024</span>
+                                <span class="edu-status">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SSC -->
+                    <div class="education-card glass-card">
+                        <div class="edu-icon">🏫</div>
+                        <div class="edu-content">
+                            <div class="edu-header">
+                                <h3>X (SSC)</h3>
+                                <span class="edu-score-badge secondary-score">93.60%</span>
+                            </div>
+                            <h4 class="edu-institution">Aadarsh Kanya Vidyalaya, Ghoti</h4>
+                            <div class="edu-meta">
+                                <span>2021</span>
+                                <span class="edu-status">Completed (Distinction)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS SECTION -->
+        <section id="certifications" class="section-padding certifications-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">06.</span>
+                    <h2 class="section-title">Certifications & Workshops</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="certifications-grid">
+
+                    <!-- CERT 1 -->
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                        </div>
+                        <h3 class="cert-title">Python Data Science Workshop</h3>
+                        <p class="cert-issuer">FirstBit Solutions</p>
+                        <div class="cert-tag-row">
+                            <span class="cert-tag">Python</span>
+                            <span class="cert-tag">Data Science</span>
+                        </div>
+                        <button class="btn btn-xs btn-outline view-cert-btn" data-cert="1">View Details</button>
+                    </div>
+
+                    <!-- CERT 2 -->
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                        </div>
+                        <h3 class="cert-title">Netflix Clone Bootcamp</h3>
+                        <p class="cert-issuer">DevTown & AWS Community</p>
+                        <div class="cert-tag-row">
+                            <span class="cert-tag">HTML</span>
+                            <span class="cert-tag">CSS</span>
+                            <span class="cert-tag">JavaScript</span>
+                        </div>
+                        <button class="btn btn-xs btn-outline view-cert-btn" data-cert="2">View Details</button>
+                    </div>
+
+                    <!-- CERT 3 -->
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                        </div>
+                        <h3 class="cert-title">Backend Web Dev Bootcamp</h3>
+                        <p class="cert-issuer">AWS Community</p>
+                        <div class="cert-tag-row">
+                            <span class="cert-tag">Backend</span>
+                            <span class="cert-tag">Web Dev</span>
+                        </div>
+                        <button class="btn btn-xs btn-outline view-cert-btn" data-cert="3">View Details</button>
+                    </div>
+
+                    <!-- CERT 4 -->
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                        </div>
+                        <h3 class="cert-title">Industrial Training on Python</h3>
+                        <p class="cert-issuer">Infodeep Technologies Pvt. Ltd.</p>
+                        <div class="cert-tag-row">
+                            <span class="cert-tag">Python</span>
+                            <span class="cert-tag">Industrial Training</span>
+                        </div>
+                        <button class="btn btn-xs btn-outline view-cert-btn" data-cert="4">View Details</button>
+                    </div>
+
+                    <!-- CERT 5 -->
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                        </div>
+                        <h3 class="cert-title">Learning Full Stack Dev</h3>
+                        <p class="cert-issuer">Infosys Springboard</p>
+                        <div class="cert-tag-row">
+                            <span class="cert-tag">Full Stack</span>
+                            <span class="cert-tag">Infosys</span>
+                        </div>
+                        <button class="btn btn-xs btn-outline view-cert-btn" data-cert="5">View Details</button>
+                    </div>
+
+                    <!-- CERT 6 -->
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                        </div>
+                        <h3 class="cert-title">Webinar: AI – From Breaking To Building</h3>
+                        <p class="cert-issuer">IET K. K. Wagh EXPO’23</p>
+                        <div class="cert-tag-row">
+                            <span class="cert-tag">AI</span>
+                            <span class="cert-tag">Machine Learning</span>
+                        </div>
+                        <button class="btn btn-xs btn-outline view-cert-btn" data-cert="6">View Details</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME DOWNLOAD BANNER -->
+        <section class="section-padding resume-banner-section">
+            <div class="container">
+                <div class="resume-banner-card glass-card">
+                    <div class="banner-content">
+                        <h3>Interested in working together?</h3>
+                        <p>I am available for Java Full Stack Developer internships, software engineering placements, and backend developer opportunities.</p>
+                    </div>
+                    <div class="banner-action">
+                        <a href="Rameshwari's_Resume.pdf" class="btn btn-primary btn-lg" target="_blank" download="Rameshwari's_Resume.pdf">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Download Full Resume</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-padding contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">07.</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="contact-grid">
+                    
+                    <!-- Contact Info Card -->
+                    <div class="contact-info-card glass-card">
+                        <h3 class="contact-heading">Let's Build Something Great</h3>
+                        <p class="contact-subtext">
+                            I'm open to internship, placement and entry-level software development opportunities, particularly in Java Full Stack and backend development.
+                        </p>
+
+                        <div class="contact-detail-list">
+                            <div class="contact-detail-item">
+                                <div class="detail-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Email</span>
+                                    <a href="mailto:rameshwarishirsath05@gmail.com" class="detail-value">rameshwarishirsath05@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="detail-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Phone</span>
+                                    <a href="tel:+917387585343" class="detail-value">(+91) 7387585343</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="detail-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value">Nashik / Ahilyanagar, Maharashtra</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-row">
+                            <a href="https://github.com/rameshwarishirsath31" target="_blank" rel="noopener noreferrer" class="contact-social-icon" aria-label="GitHub">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/rameshwari-shirsath31" target="_blank" rel="noopener noreferrer" class="contact-social-icon" aria-label="LinkedIn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            </a>
+                            <a href="https://leetcode.com/u/rameshwarishirsath31" target="_blank" rel="noopener noreferrer" class="contact-social-icon" aria-label="LeetCode">
+                                <span style="font-weight:bold; font-family:monospace;">LC</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-card glass-card">
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" required placeholder="Opportunity Inquiry / Project Discussion" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Hi Rameshwari, I reviewed your portfolio and would like to discuss an opportunity..." class="form-input"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block submit-btn" id="submit-btn">
+                                <span>Send Message</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
         <div class="container footer-content">
-            <div class="social-links">
-                <a href="https://github.com/rameshwarishirsath31" target="_blank" aria-label="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                        </path>
-                    </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/rameshwari-shirsath31" target="_blank" aria-label="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                </a>
-                <a href="https://leetcode.com/u/rameshwarishirsath31" target="_blank" aria-label="LeetCode"
-                    style="font-weight:bold; font-family:monospace; display:flex; align-items:center;">
-                    LC
-                </a>
+            <div class="footer-brand">
+                <a href="#home" class="footer-logo">RS.</a>
+                <p class="footer-tagline">Java Full Stack Developer | Information Technology Engineering Student</p>
             </div>
-            <p class="copyright">&copy; 2026 Rameshwari Shirsath</p>
+            
+            <div class="footer-nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://github.com/rameshwarishirsath31" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+                <span class="dot-sep">•</span>
+                <a href="https://www.linkedin.com/in/rameshwari-shirsath31" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+                <span class="dot-sep">•</span>
+                <a href="https://leetcode.com/u/rameshwarishirsath31" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">LeetCode</a>
+                <span class="dot-sep">•</span>
+                <a href="mailto:rameshwarishirsath05@gmail.com" aria-label="Email">Email</a>
+            </div>
+
+            <p class="copyright">&copy; 2026 Rameshwari Shirsath. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- CERTIFICATE MODAL LIGHTBOX -->
+    <div class="modal-backdrop" id="cert-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" id="modal-close" aria-label="Close details modal">&times;</button>
+            <div class="modal-header">
+                <span class="modal-badge">Verified Credential</span>
+                <h3 class="modal-title" id="modal-title">Certificate Title</h3>
+                <p class="modal-issuer" id="modal-issuer">Issuing Organization</p>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic Content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-sm" id="modal-ok-btn">Close</button>
+            </div>
+        </div>
+    </div>
 
 </body>
 
